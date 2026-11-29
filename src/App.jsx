@@ -12,7 +12,7 @@ import {
 } from './data/courses'
 import { aiPythonCourses as defaultAiPythonCourses, publicAiPythonCourseIds } from './data/aiPythonCourses'
 import { siteConfig } from './config/siteConfig'
-const HomePage = lazy(() => import('./pages/HomePage'))
+import HomePage from './pages/HomePage'
 const CoursesPage = lazy(() => import('./pages/CoursesPage'))
 const CourseDetailPage = lazy(() => import('./pages/CourseDetailPage'))
 const CorporatePage = lazy(() => import('./pages/CorporatePage'))

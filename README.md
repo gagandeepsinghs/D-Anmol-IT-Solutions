@@ -217,6 +217,10 @@ npm run preview
 
 The build prerenders route-specific page content with unique titles, descriptions, canonical paths, and social metadata. It resolves lazy-loaded routes and maps source image references to bundled production assets. Vercel rewrites only known routes; unmatched paths use `public/404.html` and return HTTP 404. Vite development and preview use the same route allowlist and custom 404 behavior.
 
+## Production security headers
+
+Vercel applies the content security policy, Trusted Types enforcement, and Cross-Origin-Opener-Policy from `vercel.json`. The policy allows only same-origin application code plus Google Tag Manager for optional analytics; update its source lists deliberately if adding an external integration. Trusted Types policies are disallowed because the app does not use string-to-HTML injection sinks; continue using safe DOM APIs rather than adding a permissive default policy.
+
 ## SEO and Google Search Console
 
 - `src/data/publicSitePaths.js` is the public route allowlist used by the sitemap and local Vite 404 middleware. `src/data/seoMetadata.js` holds titles and descriptions; update both when adding routes.

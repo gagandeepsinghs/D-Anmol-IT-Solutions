@@ -7,23 +7,30 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     let frame = 0
+    let scrollableHeight = 0
     const updateScrollProgress = () => {
       cancelAnimationFrame(frame)
       frame = requestAnimationFrame(() => {
-        const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight
         const scrollProgress = scrollableHeight > 0 ? window.scrollY / scrollableHeight : 0
         setProgress(Math.min(1, Math.max(0, scrollProgress)))
         setVisible(window.scrollY > 280)
       })
     }
+    const updateScrollHeight = () => {
+      scrollableHeight = Math.max(0, document.documentElement.scrollHeight - window.innerHeight)
+      updateScrollProgress()
+    }
 
-    updateScrollProgress()
+    updateScrollHeight()
     window.addEventListener('scroll', updateScrollProgress, { passive: true })
-    window.addEventListener('resize', updateScrollProgress)
+    window.addEventListener('resize', updateScrollHeight)
+    const resizeObserver = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(updateScrollHeight)
+    resizeObserver?.observe(document.body)
     return () => {
       cancelAnimationFrame(frame)
       window.removeEventListener('scroll', updateScrollProgress)
-      window.removeEventListener('resize', updateScrollProgress)
+      window.removeEventListener('resize', updateScrollHeight)
+      resizeObserver?.disconnect()
     }
   }, [])
 

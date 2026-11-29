@@ -60,6 +60,7 @@ const careerDirections = [
 export default function HomePage() {
   const { courses, siteSettings } = useAppData()
   const featuredCourses = courses.filter((course) => course.published !== false)
+  const homeHeroImage = siteSettings.homeHeroImage || homeTeamImage
   const whatsappNumber = siteSettings.whatsappNumber.replace(/\D/g, '')
   const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent('Hello, mujhe apne career ke next step ke baare mein guidance chahiye.')}`
   const phoneUrl = `tel:${siteSettings.phone.replace(/[^\d+]/g, '')}`
@@ -77,7 +78,19 @@ export default function HomePage() {
           </div>
         </div>
         <div className="hero-visual">
-          <img src={siteSettings.homeHeroImage || homeTeamImage} alt="Learners collaborating around a table" fetchpriority="high" onError={(event) => { event.currentTarget.src = homeTeamImage }} />
+          <img
+            src={homeHeroImage}
+            width="1280"
+            height="854"
+            alt="Learners collaborating around a table"
+            fetchpriority="high"
+            onError={(event) => {
+              const image = event.currentTarget
+              if (image.dataset.fallbackApplied) return
+              image.dataset.fallbackApplied = 'true'
+              image.src = homeTeamImage
+            }}
+          />
           <div className="hero-tech-icons" aria-hidden="true">
             <span><Bot size={22} /></span><span><Code2 size={20} /></span>
             <span><ChartNoAxesCombined size={20} /></span><span><Sparkles size={18} /></span>

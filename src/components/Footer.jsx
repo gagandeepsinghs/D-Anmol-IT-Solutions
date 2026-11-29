@@ -26,7 +26,7 @@ export default function Footer() {
           <h3>Get in touch</h3>
           <a href={`mailto:${siteSettings.email}`}><Mail size={16} />{siteSettings.email}</a>
           <a href={`tel:${siteSettings.phone.replace(/[^\d+]/g, '')}`}><Phone size={16} />{siteSettings.phone}</a>
-          <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp us</a>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer"><MessageCircle size={16} />WhatsApp us {siteSettings.whatsappNumber}</a>
           <span><MapPin size={16} />{siteSettings.trainingAreas}</span>
         </div>
         <div className="footer-invite">

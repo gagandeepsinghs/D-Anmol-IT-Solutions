@@ -41,7 +41,7 @@
 .course-roadmap-activity svg { flex: 0 0 auto; margin-top: 1px; color: #287c58; }
 .course-pathway-footer { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 28px; padding-top: 28px; margin-top: 26px; border-top: 1px solid #e9edf3; }
 .course-pathway-projects .eyebrow { margin-bottom: 10px; }
-.course-pathway-projects ul { display: grid; gap: 8px; padding-left: 19px; margin: 0; color: #43516a; font-size: 14px; line-height: 1.65; }
+.course-pathway-projects ul { display: grid; gap: 8px; padding-left: 19px; margin: 0; color: #43516a; font-size: 14px; line-height: 1.65; list-style: disc; }
 .course-pathway-projects li::marker { color: var(--orange); }
 .course-pathway-actions { display: grid; justify-items: end; gap: 11px; }
 .course-pathway-actions .button { min-height: 42px; gap: 8px; white-space: nowrap; }

@@ -112,8 +112,10 @@ function seoAndNotFoundPlugin(configuredSiteUrl, googleVerificationToken) {
       let baseHtml = readFileSync(resolve(outputDirectory, 'index.html'), 'utf8')
       const assetsDirectory = resolve(outputDirectory, 'assets')
       const logoFile = readdirSync(assetsDirectory).find((file) => file.startsWith('D Anmol Enterprises Logo Light-') && file.endsWith('.webp'))
+      const heroFile = readdirSync(assetsDirectory).find((file) => file.startsWith('home-team-learning-') && file.endsWith('.webp'))
       const siteOrigin = 'https://www.danmolenterprises.com'
       const logoUrl = logoFile ? `${siteOrigin}/assets/${encodeURIComponent(logoFile)}` : null
+      if (!heroFile) throw new Error('The production home hero image asset is missing.')
 
       const createRouteHtml = (pathname, metadata) => {
         const canonical = `${siteOrigin}${pathname}`
@@ -213,6 +215,7 @@ function seoAndNotFoundPlugin(configuredSiteUrl, googleVerificationToken) {
       }
 
       const rootHtml = createRouteHtml('/', pageSeoByPath['/'])
+        .replace('</head>', `    <link rel="preload" as="image" href="/assets/${encodeURIComponent(heroFile)}" fetchpriority="high" />\n  </head>`)
       writeFileSync(resolve(outputDirectory, 'index.html'), rootHtml)
 
       publicSitePaths.filter((pathname) => pathname !== '/').forEach((pathname) => {

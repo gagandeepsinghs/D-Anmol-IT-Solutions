@@ -7,6 +7,6 @@ export const siteConfig = {
   phone: '+91 92893 37268',
   email: 'danmolenterprises6@gmail.com',
   secondaryEmail: 'danmolacademy@gmail.com',
-  whatsappNumber: '+91 9289337268',
+  whatsappNumber: '+91 9056319564',
   trainingAreas: 'Online training across India; offline training targets Mohali, Chandigarh and Panchkula.',
 }
