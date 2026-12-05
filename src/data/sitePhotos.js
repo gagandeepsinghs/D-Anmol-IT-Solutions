@@ -1,5 +1,5 @@
-import footerLogo from '../assets/images/brand/optimized/D-Anmol Logo Square.webp'
-import headerLogo from '../assets/images/brand/optimized/D-Anmol Logo Square.webp'
+import footerLogo from '../assets/images/brand/optimized/D Anmol Enterprises Logo Light.webp'
+import headerLogo from '../assets/images/brand/optimized/D Anmol Enterprises Logo.webp'
 import aiImage from '../assets/images/courses/covers/optimized/artificial-intelligence.webp'
 import classroomImage from '../assets/images/sections/optimized/classroom-learning.webp'
 import homeTeamImage from '../assets/images/sections/optimized/home-team-learning.webp'
