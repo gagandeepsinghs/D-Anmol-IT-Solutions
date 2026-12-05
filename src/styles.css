@@ -1739,8 +1739,8 @@ body { font-size: 16px; line-height: 1.65; }
 /* D-Anmol Enterprises home page styling */
 .site-header { height: 86px; border-bottom-color: #e5eaf2; background: #fff; }
 .header-inner { width: min(1280px, calc(100% - 48px)); }
-.brand { width: 240px; height: 76px; overflow: visible; }
-.brand img { object-fit: cover; object-position: center 50%; transform: none; }
+.brand { width: 190px; height: 76px; overflow: visible; }
+.brand img { object-fit: contain; object-position: center; transform: none; }
 .nav-link { color: #10244a; }
 .nav-link::after { background: var(--color-accent); }
 .nav-cta { border-radius: 24px; color: #fff; white-space: nowrap; background: var(--color-accent); }
@@ -1989,7 +1989,7 @@ body { font-size: 16px; line-height: 1.65; }
 }
 .site-footer { color: #f5f2ff; background-color: #17132d; background-image: radial-gradient(ellipse at 12% 0%, #3b2b604d, transparent 38%), radial-gradient(ellipse at 96% 12%, #30224a4d, transparent 35%), radial-gradient(circle, #ffffff0a 1px, transparent 1.3px), linear-gradient(135deg, #17132d, #1d1838 55%, #17132d); }
 .footer-main { padding-top: 48px; padding-bottom: 36px; }
-.footer-brand img { width: 280px; height: 114px; padding: 0; background: transparent; }
+.footer-brand img { width: 180px; height: 114px; padding: 0; background: transparent; }
 .footer-brand p { color: #d3cee4; font-size: 16px; line-height: 1.65; }
 .footer-column h3, .footer-invite h3 { color: #fff; }
 .footer-column a, .footer-column span { color: #d5d0e7; }
