@@ -1,4 +1,4 @@
-import { lazy, startTransition, Suspense, useEffect, useMemo, useState } from 'react'
+import { lazy, startTransition, Suspense, useEffect, useLayoutEffect, useMemo, useState } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
 import Header from './components/Header'
 import Footer from './components/Footer'
@@ -49,6 +49,8 @@ function isRetiredCoursePath(path) {
   return section === 'courses' && retiredCourseIds.has(slug)
 }
 
+const useIsomorphicLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect
+
 export default function App() {
   const location = useLocation()
   const [managedPages, setManagedPages] = useState({})
@@ -97,6 +99,14 @@ export default function App() {
       window.removeEventListener('managed-content-updated', loadContent)
     }
   }, [])
+
+  useIsomorphicLayoutEffect(() => {
+    const root = document.documentElement
+    const previousScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+    root.style.scrollBehavior = previousScrollBehavior
+  }, [location.pathname])
 
   useEffect(() => {
     const routeSeo = pageSeoByPath[location.pathname]
@@ -180,7 +190,6 @@ export default function App() {
     } else {
       canonical?.remove()
     }
-    window.scrollTo(0, 0)
   }, [location.pathname, managedPages, siteContent])
 
   const contextValue = useMemo(() => ({

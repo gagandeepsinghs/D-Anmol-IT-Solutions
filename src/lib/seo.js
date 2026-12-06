@@ -24,8 +24,14 @@ export function getOrganizationSchema() {
     '@id': `${preferredOrigin}/#organization`,
     name: 'D-Anmol Enterprises',
     url: preferredOrigin,
+    logo: {
+      '@type': 'ImageObject',
+      url: `${preferredOrigin}/favicon-square.png`,
+      width: 768,
+      height: 768,
+    },
     email: 'danmolenterprises6@gmail.com',
-    telephone: '+919289337268',
+    telephone: '+919056319564',
     areaServed: [
       { '@type': 'City', name: 'Chandigarh' },
       { '@type': 'City', name: 'Mohali' },

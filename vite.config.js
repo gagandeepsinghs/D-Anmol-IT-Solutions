@@ -139,8 +139,14 @@ function seoAndNotFoundPlugin(configuredSiteUrl, googleVerificationToken) {
           '@id': `${siteOrigin}/#organization`,
           name: 'D-Anmol Enterprises',
           url: siteOrigin,
+          logo: {
+            '@type': 'ImageObject',
+            url: `${siteOrigin}/favicon-square.png`,
+            width: 768,
+            height: 768,
+          },
           email: 'danmolenterprises6@gmail.com',
-          telephone: '+919289337268',
+          telephone: '+919056319564',
           areaServed: [
             { '@type': 'City', name: 'Chandigarh' },
             { '@type': 'City', name: 'Mohali' },

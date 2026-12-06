@@ -4,9 +4,9 @@ export const siteConfig = {
   ...sitePhotoDefaults,
   name: 'D Anmol Enterprises',
   tagline: 'Learn today. Lead tomorrow.',
-  phone: '+91 92893 37268',
+  phone: '+91 90563 19564',
   email: 'danmolenterprises6@gmail.com',
   secondaryEmail: 'danmolacademy@gmail.com',
-  whatsappNumber: '+91 9056319564',
+  whatsappNumber: '+91 90563 19564',
   trainingAreas: 'Online training across India; offline training targets Mohali, Chandigarh and Panchkula.',
 }
